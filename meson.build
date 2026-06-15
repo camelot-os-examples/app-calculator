@@ -50,6 +50,10 @@ merlin_lib = merlin_proj.get_variable('merlin_lib')
 merlin_dep = merlin_proj.get_variable('merlin_dep')
 calculator_deps += [ merlin_dep ]
 
+libdrv_st_usart_proj = subproject('drvusart')
+libdrv_st_usart_dep = libdrv_st_usart_proj.get_variable('libdrv_st_usart_dep')
+
+calculator_deps += [ libdrv_st_usart_dep ]
 summary(
     {
         'dts include dir': camelot_dts_include_dir,

@@ -8,7 +8,7 @@
 #include <string.h>
 #include "calculator.h"
 #include "console.h"
-#include "stm32_usart_driver.h"
+#include <usart/usart_driver.h>
 
 static uint32_t g_console_uart_label;
 static char g_console_line[CONSOLE_MAX_LINE_LENGTH + 1U];
@@ -28,10 +28,10 @@ static int console_write_bytes(const uint8_t *buf, size_t len)
     }
 
     for (size_t i = 0U; i < len; i++) {
-        if (stm32_usart_write(g_console_uart_label, buf[i]) != 0) {
+        if (usart_write(g_console_uart_label, buf[i]) != 0) {
             return -1;
         }
-        if (stm32_usart_flush(g_console_uart_label) != 0) {
+        if (usart_flush(g_console_uart_label) != 0) {
             return -1;
         }
     }

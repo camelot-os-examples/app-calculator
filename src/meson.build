@@ -17,5 +17,4 @@ calculator_dep = declare_dependency(
 calculator_src += files(
   'main.c',
   'console.c',
-  'stm32_usart_driver.c',
 )

@@ -1,0 +1,4 @@
+[wrap-git]
+url = https://github.com/camelot-os-bsp/libdrv-st-usart
+revision = main
+depth = 1

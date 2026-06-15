@@ -1,4 +1,4 @@
 [wrap-git]
-url = https://github.com/PThierry/merlin.git
-revision = usart-support
+url = https://github.com/camelot-os/merlin.git
+revision = main
 depth = 1

@@ -4,3 +4,8 @@ config CALCULATOR_APP
     bool "enable sample app"
     default y
     select WITH_SENTRY
+
+# get back subprojects Kconfig for complete configuration support in defconfig mode
+if CALCULATOR_APP
+    source "subprojects/*/Kconfig"
+endif

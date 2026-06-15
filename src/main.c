@@ -11,7 +11,7 @@
 #include <platform.h>
 #include <types.h>
 #include "console.h"
-#include "stm32_usart_driver.h"
+#include <usart/usart_driver.h>
 
 /* DTS sentry,label value for the usart3 node */
 #define USART3_LABEL 0x103U
@@ -30,11 +30,11 @@ int main(void)
         .rx_enable    = true,
     };
 
-    if (stm32_usart_probe(USART3_LABEL) != 0) {
+    if (usart_probe(USART3_LABEL) != 0) {
         goto err;
     }
 
-    if (stm32_usart_init(USART3_LABEL, &uart3_cfg) != 0) {
+    if (usart_init(USART3_LABEL, &uart3_cfg) != 0) {
         goto err;
     }
 
@@ -67,7 +67,7 @@ int main(void)
         /* get back IRQn, encoded 32 bits, from data tab field and ask merlin to dispatch */
         merlin_platform_driver_irq_displatch(*IRQn);
 
-        if (stm32_usart_read(USART3_LABEL, &rx_char) != 0) {
+        if (usart_read(USART3_LABEL, &rx_char) != 0) {
             continue;
         }
         /* let the console module processing the received character */
